@@ -143,6 +143,10 @@ def create_app(config_object: type[Config] | None = None) -> Flask:
             )
         return context
 
+    @app.get("/healthz")
+    def healthz():
+        return {"status": "ok"}
+
     @app.before_request
     def restrict_admin_access():
         if not current_user.is_authenticated or not current_user.is_admin:
